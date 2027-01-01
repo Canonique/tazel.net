@@ -17,8 +17,11 @@ git -C "$TAZEL" fetch -q origin main
 git -C "$TAZEL" archive origin/main schemas | tar -x -C "$FILES" --strip-components=1
 
 # Each schema says its own address and its license.
-for f in "$FILES"/*.json; do
-  test "$(jq -r '."$id"' "$f")" = "https://schemas.tazel.net/$(basename "$f")"
+schemas="$(cd "$FILES" && find . -name '*.json' | sort)"
+test -n "$schemas"
+for name in $schemas; do
+  f="$FILES/$name"
+  test "$(jq -r '."$id"' "$f")" = "https://schemas.tazel.net/${name#./}"
   test "$(jq -r '."$comment"' "$f")" = "SPDX-License-Identifier: 0BSD"
 done
 
@@ -34,4 +37,4 @@ ssh "$SERVER" 'set -e
   restorecon -R /srv/tazel-schemas
   restorecon /etc/nginx/conf.d/schemas.tazel.net.conf
   nginx -t && systemctl reload nginx' </dev/null
-echo "published $(find "$FILES" -maxdepth 1 -name '*.json' | wc -l) schemas"
+echo "published $(wc -l <<<"$schemas") schemas"

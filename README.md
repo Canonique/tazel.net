@@ -7,7 +7,7 @@ The web sites of [Tazel](https://github.com/Canonique/tazel), one directory per 
 
 | Host | Directory | Content |
 | --- | --- | --- |
-| `schemas.tazel.net` | [schemas/](schemas/) | The JSON Schemas of Tazel's formats, served at the root |
+| `schemas.tazel.net` | [schemas/](schemas/) | The JSON Schemas of Tazel's formats, each below the year and month in which it was written |
 
 The site itself is still to come.
 
@@ -15,8 +15,11 @@ The site itself is still to come.
 
 | Address | Describes |
 | --- | --- |
-| <https://schemas.tazel.net/registry-index.json> | The `index.json` of a package in a registry |
-| <https://schemas.tazel.net/registry-manifest.json> | The `manifest.json` of one version |
+| <https://schemas.tazel.net/registry/2026/12/index.json> | The `index.json` of a package in a registry |
+| <https://schemas.tazel.net/registry/2026/12/manifest.json> | The `manifest.json` of one version |
+
+An address never changes its meaning. A change that breaks readers gets a new month, and the old address stays;
+corrections and optional fields are made in place.
 
 The schemas themselves are in [`schemas/` of Canonique/tazel](https://github.com/Canonique/tazel/tree/main/schemas),
 where a test compares them with the code that reads and writes these files. This repository publishes them from the
